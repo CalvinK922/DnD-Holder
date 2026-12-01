@@ -140,3 +140,19 @@ def select_character(holder):
     if not holder.characters:
         print("\nNo characters found. Create one first!")
         return None
+
+    names = list(holder.characters.keys())
+    print("\n--- Saved Characters---")
+    for idx, name in enumerate(name, 1):
+        c = holder.characters[name]
+        print(f"idx. {name} (Lvl {c['level']} {c['race']} {c['class']}) - HP: {c['current_hp']}/{c['max_hp']}")
+
+    choice = input("Enter character name or number: ").strip()
+    if choice.isdigit() and 1 <= int (choice) <= len(names):
+        return names[int(choice) - 1]
+    for name in names:
+        if name.lower() == choice.lower():
+            return name
+
+    print("Character not found.")
+    return None
