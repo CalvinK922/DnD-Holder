@@ -121,3 +121,22 @@ def open_image_file(image_path):
         print(f"Opened portrait: {image_path}")
     except Exception as e:
         print(f"Could not open image: {e}")
+
+def get_multiline_input(prompt):
+    print(prompt)
+    print("(Press Enter twice on an empty line when finished):")
+    lines = []
+    while True:
+        line = input()
+        if line == "":
+            break
+        lines.append(line)
+    return "\n".join(lines)
+
+def clean_path_input(raw_path):
+    return raw_path.strip('"').strip("'")
+
+def select_character(holder):
+    if not holder.characters:
+        print("\nNo characters found. Create one first!")
+        return None
