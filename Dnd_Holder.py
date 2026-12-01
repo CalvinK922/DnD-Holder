@@ -88,3 +88,36 @@ class CharacterHolder:
         if item in self.characters[name]["inventory"]:
             self.characters[name]["inventory"].remove(item)
             self.save_characters()
+            return True
+        return False
+
+
+def format_wrapped_text(text, width=65):
+    if not text:
+        return "No backstory added yet."
+    paragraphs = text.split("\n")
+    wrapped_paragraphs = [
+        textwrap.fill(p, width=width) if p.strip() else ""
+        for p in paragraphs
+    ]
+    return "\n".join(wrapped_paragraphs)
+
+def open_image_file(image_path):
+    if not image_path:
+        print("No portrait linked to this character.")
+        return
+
+    if not os.path.exists(image_path):
+        print(f"Image file not found at: {image_path}")
+        return
+
+    try:
+        if sys.platform == "win32":
+            os.startfile(image_path)
+        elif sys.platform == "darwin":
+            subprocess.run(["open", image_path], check=True)
+        else:
+            subprocess.run(["xdg-open", image_path], check=True)
+        print(f"Opened portrait: {image_path}")
+    except Exception as e:
+        print(f"Could not open image: {e}")
