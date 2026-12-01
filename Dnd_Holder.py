@@ -1,4 +1,90 @@
 import json
 import os
 import random
+import sys
+import textwrap 
 
+
+
+
+
+
+
+class CharacterHolder:
+
+    def __init__(self, filename="dnd_characters.json"):
+        self.filename = filename
+        self.characters = self.load_characters()
+
+    def load_characters(self):
+        if os.path.exists(self.filename):
+            with open(self.filename, "r", encoding="utf-8") as file:
+                return json.load(file)
+        return {}
+
+    def save_characters(self):
+        with open(self.filename, "w", encoding="utf-8") as file:
+            json.dump(self.characters, file, indent=4)
+
+    @staticmethod
+    def roll_dice(sides=20, count=1, modifier=0):
+        rolls = [random.randint(1, sides) for _ in range(count)]
+        total = sum(rolls) + modifier
+        return {"rolls": rolls, "modifier": modifier, "total": total}
+
+    @staticmethod
+    def generate_random_stats():
+        stat_names = ["STR", "DEX", "CON", "INT", "WIS", "CHA"]
+        stats = {}
+        for stat in stat_names:
+            rolls = [random.randint(1, 6) for _ in range(4)]
+            rolls.remove(min(rolls))
+            stats[stat] = sum(rolls)
+        return stats
+
+    def create_character(self, name, race, char_class, level, max_hp, stats, backstory="", image_path=""):
+        self.characters[name] = {
+            "race": race,
+            "class": char_class,
+            "level": level,
+            "max_hp": max_hp,
+            "current_hp": max_hp,
+            "stats": stats,
+            "inventory": [],
+            "backstory": backstory,
+            "image_path": image_path
+
+        }
+        self.save_characters()
+
+
+    def update_backstory(self, name, backstory):
+        self.characters[name]["backstory"] = backstory
+        self.save_characters()
+
+    def update_image(self, name, image_path):
+        self.characters[name]["image_path"] = image_path
+        self.save_characters()
+
+    def get_modifier(self, name, stat):
+        score = self.characters[name]["stats"].get(stat.upper(), 10)
+        return (score - 10) // 2 
+
+    def ability_check(self, name, stat):
+        mod = self.get_modifier(name, stat)
+        return self.roll_dice(sides=20, count=1, modifier=mod)
+
+    def update_hp(self, name, amount): 
+        char = self.characters[name]
+        char["current_hp"] = max(0, min(char["max_hp"], char["current_hp"] + amount))
+        self.save_characters()
+        return char["current_hp"]
+
+    def add_item(self, name, item):
+        self.characters[name]["inventory"].append(item)
+        self.save_characters()
+
+    def remove_item(self, name, item):
+        if item in self.characters[name]["inventory"]:
+            self.characters[name]["inventory"].remove(item)
+            self.save_characters()
