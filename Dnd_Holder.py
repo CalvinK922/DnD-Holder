@@ -251,95 +251,95 @@ def main():
                 else:
                     print("Invalid stat name.")
 
-            elif choice == "5":
-                name = select_character(holder)
-                if name:
-                    try:
-                        amount = int(input("Enter HP change(e.g., -5 for damage, 8 for healing): ").strip())
-                        new_hp = holder.update_hp(name, amount)
-                        max_hp = holder.characters[name]["max_hp"]
-                        print(f"{name}'s Hp is now {new_hp}/{max_hp}.")
-                    except ValueError:
-                        print("Please enter a valid integer.")
-
-
-            elif choice == "6":
-                name = select_character(holder)
-                if name:
-                    action = input("Type 'add' or 'remove': ").strip().lower()
-                    item = input("Item name: ").strip()
-                    if action == "add" and item:
-                        holder.add_item(name, item)
-                        print(f"Added '{item}' to {name}'s inventory.")
-                    elif action == "remove" and item:
-                        if holder.remove_item(name, item):
-                            print(f"Removed '{item}' from {name}'s inventory")
-                        else:
-                            print(f"'{item}' not found in inventory.")
-
-            elif choice == "7":
-                name = select_character(holder)
-                if name:
-                    current_story = holder.characters[name].get("backstory", "")
-                    if current_story:
-                        print(f"\nCurrent Backstory:\n{format_wrapped_text(current_story)}\n")
-
-                    mode = input("Type 'replace' to overwrite or 'append' to add new lines: ").strip().lower()
-                    new_text = get_multiline_input("Enter text:")
-
-                    if mode == "append" and current_story:
-                        updated_story = f"{current_story}\n\n{new_text}"
-                    else:
-                        updated_story = new_text
-
-                    holder.update_backstory(name, updated_story)
-                    print(f"Updated backstory for {name}!")
-            
-            elif choice == "8":
-                name = select_character(holder)
-                if name:
-                    raw_img = input("Enter new image path (or drag & drop file into terminal): ")
-                    image_path = clean_path_input(raw_img)
-                    holder.update_image(name, image_path)
-                    print(f"Updated portrait path for {name}!")
-
-            elif choice == "9":
-                dice_str = input("Enter dice roll (e.g., 1d20, 2d6+3, 1d8-1): ").strip().lower()
+        elif choice == "5":
+            name = select_character(holder)
+            if name:
                 try:
-                    mod = 0
-                    if "+" in dice_str:
-                        dice_part, mod_part = dice_str.split("+")
-                        mod = int(mod_part)
-                    elif "-" in dice_str:
-                        dice_part, mod_part = dice_str.split("-")
-                        mod = -int(mod_part)
+                    amount = int(input("Enter HP change(e.g., -5 for damage, 8 for healing): ").strip())
+                    new_hp = holder.update_hp(name, amount)
+                    max_hp = holder.characters[name]["max_hp"]
+                    print(f"{name}'s Hp is now {new_hp}/{max_hp}.")
+                except ValueError:
+                    print("Please enter a valid integer.")
+
+
+        elif choice == "6":
+            name = select_character(holder)
+            if name:
+                action = input("Type 'add' or 'remove': ").strip().lower()
+                item = input("Item name: ").strip()
+                if action == "add" and item:
+                    holder.add_item(name, item)
+                    print(f"Added '{item}' to {name}'s inventory.")
+                elif action == "remove" and item:
+                    if holder.remove_item(name, item):
+                        print(f"Removed '{item}' from {name}'s inventory")
                     else:
-                        dice_part = dice_str
+                        print(f"'{item}' not found in inventory.")
 
-                    count_str, sides_str = dice_str.split("d")
-                    count = int(count_str) if count_str else 1
-                    sides = int(sides_str)
+        elif choice == "7":
+            name = select_character(holder)
+            if name:
+                current_story = holder.characters[name].get("backstory", "")
+                if current_story:
+                    print(f"\nCurrent Backstory:\n{format_wrapped_text(current_story)}\n")
 
-                    res = holder.roll_dice(sides=sides, count=count, modifier=mod)
-                    print(f"Rolls {res['rolls']} | Modifier: {res['modifier']} | Total {res['total']}")
-                except Exception:
-                    print("Invalid format. Try something like '1d20' or '2d6+3'.")
+                mode = input("Type 'replace' to overwrite or 'append' to add new lines: ").strip().lower()
+                new_text = get_multiline_input("Enter text:")
 
-            elif choice == "10":
-                name = select_character(holder)
-                if name:
-                    confirm = input(f"Are you sure you want to delete {name}? (y/n): ").strip().lower()
-                    if confirm == "y":
-                        del holder.characters[name]
-                        holder.save_characters()
-                        print(f"{name} has been deleted.")
+                if mode == "append" and current_story:
+                    updated_story = f"{current_story}\n\n{new_text}"
+                else:
+                    updated_story = new_text
 
-            elif choice == "11":
-                print("Goodbye, adventurer!")
-                break
+                holder.update_backstory(name, updated_story)
+                print(f"Updated backstory for {name}!")
+            
+        elif choice == "8":
+            name = select_character(holder)
+            if name:
+                raw_img = input("Enter new image path (or drag & drop file into terminal): ")
+                image_path = clean_path_input(raw_img)
+                holder.update_image(name, image_path)
+                print(f"Updated portrait path for {name}!")
 
-            else: 
-                print("Invalid options. Please choose 1-11.")
+        elif choice == "9":
+            dice_str = input("Enter dice roll (e.g., 1d20, 2d6+3, 1d8-1): ").strip().lower()
+            try:
+                mod = 0
+                if "+" in dice_str:
+                    dice_part, mod_part = dice_str.split("+")
+                    mod = int(mod_part)
+                elif "-" in dice_str:
+                    dice_part, mod_part = dice_str.split("-")
+                    mod = -int(mod_part)
+                else:
+                    dice_part = dice_str
+
+                count_str, sides_str = dice_str.split("d")
+                count = int(count_str) if count_str else 1
+                sides = int(sides_str)
+
+                res = holder.roll_dice(sides=sides, count=count, modifier=mod)
+                print(f"Rolls {res['rolls']} | Modifier: {res['modifier']} | Total {res['total']}")
+            except Exception:
+                print("Invalid format. Try something like '1d20' or '2d6+3'.")
+
+        elif choice == "10":
+            name = select_character(holder)
+            if name:
+                confirm = input(f"Are you sure you want to delete {name}? (y/n): ").strip().lower()
+                if confirm == "y":
+                    del holder.characters[name]
+                    holder.save_characters()
+                    print(f"{name} has been deleted.")
+
+        elif choice == "11":
+            print("Goodbye, adventurer!")
+            break
+
+        else: 
+            print("Invalid options. Please choose 1-11.")
 
 
 if __name__ == "__main__":
