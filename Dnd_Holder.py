@@ -143,7 +143,7 @@ def select_character(holder):
 
     names = list(holder.characters.keys())
     print("\n--- Saved Characters---")
-    for idx, name in enumerate(name, 1):
+    for idx, name in enumerate(names, 1):
         c = holder.characters[name]
         print(f"idx. {name} (Lvl {c['level']} {c['race']} {c['class']}) - HP: {c['current_hp']}/{c['max_hp']}")
 
