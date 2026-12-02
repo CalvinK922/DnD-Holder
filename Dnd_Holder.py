@@ -156,3 +156,22 @@ def select_character(holder):
 
     print("Character not found.")
     return None
+
+def main():
+    holder = CharacterHolder()
+
+    while True:
+        print("\n===========================")
+        print(" D&D 5e Character Holder")
+        print("===========================")
+        print("1. Create New Character")
+        print("2. View Character Sheet")
+        print("3. View Character Portrait (Image)")
+        print("4. Roll Ability Check")
+        print("5. Update HP (Damage / Heal)")
+        print("6. Manage Inventory")
+        print("7. Edit Backstory / Flavor Text")
+        print("8. Set / Update Character Portrait")
+        print("9. Free Dice Roller (e.g. 2d6+3)")
+        print("10. Delete Character")
+        print("11. Exit")
