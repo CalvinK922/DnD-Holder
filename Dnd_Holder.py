@@ -294,5 +294,54 @@ def main():
 
                     holder.update_backstory(name, updated_story)
                     print(f"Updated backstory for {name}!")
-                        
+            
+            elif choice == "8":
+                name = select_character(holder)
+                if name:
+                    raw_img = input("Enter new image path (or drag & drop file into terminal): ")
+                    image_path = clean_path_input(raw_img)
+                    holder.update_image(name, image_path)
+                    print(f"Updated portrait path for {name}!")
+
+            elif choice == "9":
+                dice_str = input("Enter dice roll (e.g., 1d20, 2d6+3, 1d8-1): ").strip().lower()
+                try:
+                    mod = 0
+                    if "+" in dice_str:
+                        dice_part, mod_part = dice_str.split("+")
+                        mod = int(mod_part)
+                    elif "-" in dice_str:
+                        dice_part, mod_part = dice_str.split("-")
+                        mod = -int(mod_part)
+                    else:
+                        dice_part = dice_str
+
+                    count_str, sides_str = dice_str.split("d")
+                    count = int(count_str) if count_str else 1
+                    sides = int(sides_str)
+
+                    res = holder.roll_dice(sides=sides, count=count, modifier=mod)
+                    print(f"Rolls {res['rolls']} | Modifier: {res['modifier']} | Total {res['total']}")
+                except Exception:
+                    print("Invalid format. Try something like '1d20' or '2d6+3'.")
+
+            elif choice == "10":
+                name = select_character(holder)
+                if name:
+                    confirm = input(f"Are you sure you want to delete {name}? (y/n): ").strip().lower()
+                    if confirm == "y":
+                        del holder.characters[name]
+                        holder.save_characters()
+                        print(f"{name} has been deleted.")
+
+            elif choice == "11":
+                print("Goodbye, adventurer!")
+                break
+
+            else: 
+                print("Invalid options. Please choose 1-11.")
+
+
+if __name__ == "__main__":
+    main()
  
