@@ -233,4 +233,66 @@ def main():
                 wrapped_story = format_wrapped_text(c.get("backstory", ""), width=65)
                 print(f"\n--- Backstory / Flavor Text ---\n{wrapped_story}")
 
-            elif
+
+        elif choice == "3":
+            name = select_character(holder)
+            if name:
+                img_path = holder.characters[name].get("image_path", "")
+                open_image_file(img_path)
+
+        elif choice == "4":
+            name = select_character(holder)
+            if name:
+                stat = input("Which stat? (STR, DEX, CON, INT, WIS, CHA): ").strip().upper()
+                if stat in ["STR", "DEX", "CON", "INT", "WIS", "CHA"]:
+                    res = holder.ability_check(name, stat)
+                    sign = "+" if res["modifier"] >= 0 else ""
+                    print(f"\n{name} {stat} Check: Rolled {res['rolls']} ({sign}{res['modifier']}) = {res['total']}")
+                else:
+                    print("Invalid stat name.")
+
+            elif choice == "5":
+                name = select_character(holder)
+                if name:
+                    try:
+                        amount = int(input("Enter HP change(e.g., -5 for damage, 8 for healing): ").strip())
+                        new_hp = holder.update_hp(name, amount)
+                        max_hp = holder.characters[name]["max_hp"]
+                        print(f"{name}'s Hp is now {new_hp}/{max_hp}.")
+                    except ValueError:
+                        print("Please enter a valid integer.")
+
+
+            elif choice == "6":
+                name = select_character(holder)
+                if name:
+                    action = input("Type 'add' or 'remove': ").strip().lower()
+                    item = input("Item name: ").strip()
+                    if action == "add" and item:
+                        holder.add_item(name, item)
+                        print(f"Added '{item}' to {name}'s inventory.")
+                    elif action == "remove" and item:
+                        if holder.remove_item(name, item):
+                            print(f"Removed '{item}' from {name}'s inventory")
+                        else:
+                            print(f"'{item}' not found in inventory.")
+
+            elif choice == "7":
+                name = select_character(holder)
+                if name:
+                    current_story = holder.characters[name].get("backstory", "")
+                    if current_story:
+                        print(f"\nCurrent Backstory:\n{format_wrapped_text(current_story)}\n")
+
+                    mode = input("Type 'replace' to overwrite or 'append' to add new lines: ").strip().lower()
+                    new_text = get_multiline_input("Enter text:")
+
+                    if mode == "append" and current_story:
+                        updated_story = f"{current_story}\n\n{new_text}"
+                    else:
+                        updated_story = new_text
+
+                    holder.update_backstory(name, updated_story)
+                    print(f"Updated backstory for {name}!")
+                        
+ 
