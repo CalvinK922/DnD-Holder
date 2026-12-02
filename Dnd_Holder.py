@@ -175,3 +175,62 @@ def main():
         print("9. Free Dice Roller (e.g. 2d6+3)")
         print("10. Delete Character")
         print("11. Exit")
+
+        choice = input("\nSelect an option (1-11): ").strip()
+
+        if choice == "1":
+            name = input("Character Name: ").strip()
+            if not name:
+                print("Name cannot be empty.")
+                continue
+            race = input("Race: ").strip()
+            char_class = input("Class: ").strip()
+            try:
+                level = int(input("Level (default 1): ").strip() or 1)
+                max_hp = int(input("Max HP (default 10): ").strip() or 10)
+            except ValueError:
+                print("Invalid number entered. Using defaults (Level 1, HP 10).")
+                level, max_hp = 1, 10
+
+            stat_choice = input("Roll random stats (4d6 drop lowest)? (y/n): ").strip().lower()
+            if stat_choice == "y":
+                stats = holder.generate_random_stats()
+                print(f"Rolled Stats: {stats}")
+            else:
+                stats = {}
+                for stat in ["STR", "DEX", "CON", "INT", "WIS", "CHA"]:
+                    val = input(f"Enter {stat} (default 10): ").strip()
+                    stats[stat] = int(val) if val.isdigit() else 10
+
+            raw_img = input("Portrait image path (drag & drop file, or press Enter to skip): ")
+            image_path = clean_path_input(raw_img)
+
+            backstory = get_multiline_input("\nEnter Backstory / Flavor Text (or press Enter to skip):")
+
+            holder.create_character(name, race, char_class, level, max_hp, stats, backstory, image_path)
+            print(f"\nSaved {name} to {holder.filename}!")
+
+        elif choice == "2":
+            name = select_character(holder)
+            if name:
+                c = holder.characters[name]
+                print(f"\n=== {name} ===")
+                print(f"Lvl {c['level']} {c['race']} {c['class']}")
+                print(f"HP: {c['current_hp']} / {c['max_hp']}")
+
+                img = c.get("image_path")
+                print(f"Portrait: {os.path.basename(img) if img else 'None'}")
+
+                print("Stats:")
+                for stat, score in c["stats"].items():
+                    mod = holder.get_modifier(name, stat)
+                    sign = "+" if mod >= 0 else ""
+                    print(f" {stat}: {score} ({sign}{mod})")
+
+                inv = ", ".join(c["inventory"]) if c["inventory"] else "Empty"
+                print(f"Inventory: {inv}")
+
+                wrapped_story = format_wrapped_text(c.get("backstory", ""), width=65)
+                print(f"\n--- Backstory / Flavor Text ---\n{wrapped_story}")
+
+            elif
