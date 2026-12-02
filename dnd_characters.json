@@ -1,0 +1,20 @@
+{
+    "Hekatos Vix'en": {
+        "race": "Drow",
+        "class": "Sorcerer/Wizard",
+        "level": 1,
+        "max_hp": 22,
+        "current_hp": 22,
+        "stats": {
+            "STR": 8,
+            "DEX": 16,
+            "CON": 14,
+            "INT": 17,
+            "WIS": 8,
+            "CHA": 10
+        },
+        "inventory": [],
+        "backstory": "The child of Death itself",
+        "image_path": ""
+    }
+}
