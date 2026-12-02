@@ -4,7 +4,7 @@
         "class": "Sorcerer/Wizard",
         "level": 1,
         "max_hp": 22,
-        "current_hp": 22,
+        "current_hp": 21,
         "stats": {
             "STR": 8,
             "DEX": 16,
@@ -13,8 +13,10 @@
             "WIS": 8,
             "CHA": 10
         },
-        "inventory": [],
-        "backstory": "The child of Death itself",
+        "inventory": [
+            "Halsin's Ring"
+        ],
+        "backstory": "The child of Death itself\n\nLover to Astarion & Halsin",
         "image_path": ""
     }
 }
