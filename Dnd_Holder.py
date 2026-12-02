@@ -145,7 +145,7 @@ def select_character(holder):
     print("\n--- Saved Characters---")
     for idx, name in enumerate(names, 1):
         c = holder.characters[name]
-        print(f"idx. {name} (Lvl {c['level']} {c['race']} {c['class']}) - HP: {c['current_hp']}/{c['max_hp']}")
+        print(f"{idx}. {name} (Lvl {c['level']} {c['race']} {c['class']}) - HP: {c['current_hp']}/{c['max_hp']}")
 
     choice = input("Enter character name or number: ").strip()
     if choice.isdigit() and 1 <= int (choice) <= len(names):
